@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖尿病合并抑郁数字健康管理平台 - 用药提醒</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f0faf5;
+        }
+        .navbar, .footer { background-color: #2d8a6e; }
+        .main-content {
+            background-color: #e8f5ee;
+            min-height: 800px;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .taken { background-color: #c8e6c9; color: #2e7d32; border-radius: 20px; padding: 2px 12px; font-size: 13px; }
+        .missed { background-color: #ffcdd2; color: #c62828; border-radius: 20px; padding: 2px 12px; font-size: 13px; }
+        .pending { background-color: #fff9c4; color: #f57f17; border-radius: 20px; padding: 2px 12px; font-size: 13px; }
+        .med-card { border-left: 4px solid #2d8a6e; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">糖尿病合并抑郁数字健康管理平台</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupported" aria-controls="navbarSupported" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupported">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="血糖记录.html">血糖记录</a></li>
+                <li class="nav-item"><a class="nav-link" href="情绪日记.html">情绪日记</a></li>
+                <li class="nav-item active"><a class="nav-link" href="用药提醒.html">用药提醒</a></li>
+                <li class="nav-item"><a class="nav-link" href="量表自测.html">量表自测</a></li>
+                <li class="nav-item"><a class="nav-link" href="社区支持.html">社区支持</a></li>
+                <li class="nav-item"><a class="nav-link" href="个人账户.html">个人账户</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content py-4 fade-in">
+        <h2>💊 用药提醒</h2>
+        <p class="text-muted">设置药品与服药时间，到点推送提醒，追踪依从性</p>
+
+        <div class="row">
+            <!-- 添加药品 -->
+            <div class="col-lg-4 mb-4">
+                <div class="card p-4">
+                    <h5 class="mb-3">➕ 添加药品</h5>
+                    <form id="medForm">
+                        <div class="form-group">
+                            <label for="medName">药品名称</label>
+                            <input type="text" class="form-control" id="medName" placeholder="如：二甲双胍">
+                        </div>
+                        <div class="form-group">
+                            <label for="medDosage">剂量</label>
+                            <input type="text" class="form-control" id="medDosage" placeholder="如：500mg">
+                        </div>
+                        <div class="form-group">
+                            <label for="medFrequency">每日次数</label>
+                            <select class="form-control" id="medFrequency">
+                                <option>1次</option>
+                                <option selected>2次</option>
+                                <option>3次</option>
+                                <option>按需</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>服药时间</label>
+                            <div class="form-row">
+                                <div class="col">
+                                    <input type="time" class="form-control" id="time1" value="08:00">
+                                </div>
+                                <div class="col">
+                                    <input type="time" class="form-control" id="time2" value="12:00">
+                                </div>
+                                <div class="col">
+                                    <input type="time" class="form-control" id="time3" value="18:00">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="medNote">备注（选填）</label>
+                            <input type="text" class="form-control" id="medNote" placeholder="如：餐后服用">
+                        </div>
+                        <button type="button" class="btn btn-success btn-block" onclick="addMedication()">添加药品</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 今日用药与依从性 -->
+            <div class="col-lg-8 mb-4">
+                <!-- 今日概览 -->
+                <div class="card p-4 mb-4">
+                    <h5 class="mb-3">📊 今日依从性总览</h5>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h3 class="text-success">5</h3>
+                            <small class="text-muted">已服药</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-warning">1</h3>
+                            <small class="text-muted">待服药</small>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-danger">1</h3>
+                            <small class="text-muted">漏服</small>
+                        </div>
+                    </div>
+                    <div class="progress mt-2" style="height:10px">
+                        <div class="progress-bar bg-success" style="width:71%">71%</div>
+                        <div class="progress-bar bg-warning" style="width:14%"></div>
+                        <div class="progress-bar bg-danger" style="width:14%"></div>
+                    </div>
+                    <small class="text-muted">综合依从率：71%</small>
+                </div>
+
+                <!-- 药品列表 -->
+                <div class="card p-4">
+                    <h5 class="mb-3">📋 我的药品</h5>
+
+                    <div class="med-card card p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">二甲双胍 <small class="text-muted">500mg</small></h5>
+                                <small>每日2次 · 08:00 · 18:00</small>
+                            </div>
+                            <span class="taken">✅ 已服 1/2</span>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-success mr-2" onclick="markTaken(this)">标记已服</button>
+                            <button class="btn btn-sm btn-outline-secondary">编辑</button>
+                        </div>
+                    </div>
+
+                    <div class="med-card card p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">舍曲林 <small class="text-muted">50mg</small></h5>
+                                <small>每日1次 · 08:00</small>
+                            </div>
+                            <span class="taken">✅ 已服</span>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-success mr-2" onclick="markTaken(this)">标记已服</button>
+                            <button class="btn btn-sm btn-outline-secondary">编辑</button>
+                        </div>
+                    </div>
+
+                    <div class="med-card card p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">阿司匹林 <small class="text-muted">100mg</small></h5>
+                                <small>每日1次 · 12:00</small>
+                            </div>
+                            <span class="pending">⏳ 待服</span>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-success mr-2" onclick="markTaken(this)">标记已服</button>
+                            <button class="btn btn-sm btn-outline-secondary">编辑</button>
+                        </div>
+                    </div>
+
+                    <div class="med-card card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-1">胰岛素 <small class="text-muted">10单位</small></h5>
+                                <small>每日1次 · 22:00</small>
+                            </div>
+                            <span class="missed">❌ 漏服</span>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-success mr-2" onclick="markTaken(this)">补标记</button>
+                            <button class="btn btn-sm btn-outline-secondary">编辑</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 上周依从性 -->
+                <div class="card p-4 mt-4">
+                    <h5 class="mb-3">📅 上周依从性</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm text-center">
+                            <thead>
+                                <tr><th>日期</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><small>依从率</small></td>
+                                    <td><span class="taken">86%</span></td>
+                                    <td><span class="taken">100%</span></td>
+                                    <td><span class="pending">71%</span></td>
+                                    <td><span class="taken">86%</span></td>
+                                    <td><span class="missed">57%</span></td>
+                                    <td><span class="pending">71%</span></td>
+                                    <td><span class="taken">100%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer text-center text-light py-3">
+        <p>版权所有 © 糖尿病合并抑郁数字健康管理平台</p>
+        <p>关注我们: <a href="#" class="text-light">微博</a> | <a href="#" class="text-light">微信</a></p>
+    </footer>
+
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/popper.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.js"></script>
+    <script>
+        function markTaken(btn) {
+            const card = $(btn).closest('.med-card');
+            const status = card.find('span.taken, span.pending, span.missed');
+            if (status.hasClass('taken')) {
+                alert('该药品已标记为已服');
+                return;
+            }
+            status.removeClass('pending missed').addClass('taken');
+            const txt = status.text().includes('⏳') ? '✅ 已服' : '✅ 已补标记';
+            status.text(txt);
+            alert('已标记服药！');
+        }
+
+        function addMedication() {
+            const name = $('#medName').val().trim();
+            const dosage = $('#medDosage').val().trim();
+            const freq = $('#medFrequency').val();
+            const t1 = $('#time1').val();
+            const t2 = $('#time2').val();
+            const t3 = $('#time3').val();
+            const note = $('#medNote').val().trim();
+
+            if (!name || !dosage) { alert('请填写药品名称和剂量'); return; }
+
+            const times = [t1];
+            if (freq !== '1次') times.push(t2);
+            if (freq === '3次') times.push(t3);
+            const timeStr = times.join(' · ');
+            const noteStr = note ? `<br><small class="text-muted">${note}</small>` : '';
+
+            const card = `
+                <div class="med-card card p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">${name} <small class="text-muted">${dosage}</small></h5>
+                            <small>每日${freq} · ${timeStr}</small>${noteStr}
+                        </div>
+                        <span class="pending">⏳ 待服</span>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-success mr-2" onclick="markTaken(this)">标记已服</button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="alert('编辑功能开发中')">编辑</button>
+                    </div>
+                </div>
+            `;
+
+            $('.card:has(h5:contains("我的药品"))').append(card);
+            $('#medForm')[0].reset();
+            $('#time1').val('08:00');
+            $('#time2').val('12:00');
+            $('#time3').val('18:00');
+            alert(`已添加 ${name} ${dosage}，每日${freq}`);
+        }
+    </script>
+</body>
+</html>

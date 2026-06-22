@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖尿病合并抑郁数字健康管理平台 - 首页</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f0faf5;
+        }
+        .navbar, .footer {
+            background-color: #2d8a6e;
+        }
+        .main-content {
+            background-color: #e8f5ee;
+            min-height: 800px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .card {
+            transition: transform 0.2s;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .card:hover {
+            transform: scale(1.03);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .status-good { background-color: #c8e6c9; color: #2e7d32; }
+        .status-warn { background-color: #fff9c4; color: #f57f17; }
+        .status-alert { background-color: #ffcdd2; color: #c62828; }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #2d8a6e;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">糖尿病合并抑郁数字健康管理平台</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupported" aria-controls="navbarSupported" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupported">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="血糖记录.html">血糖记录</a></li>
+                <li class="nav-item"><a class="nav-link" href="情绪日记.html">情绪日记</a></li>
+                <li class="nav-item"><a class="nav-link" href="用药提醒.html">用药提醒</a></li>
+                <li class="nav-item"><a class="nav-link" href="量表自测.html">量表自测</a></li>
+                <li class="nav-item"><a class="nav-link" href="社区支持.html">社区支持</a></li>
+                <li class="nav-item"><a class="nav-link" href="个人账户.html">个人账户</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content py-4 fade-in">
+
+        <!-- 平台介绍 -->
+        <div class="text-center mb-5">
+            <h1>糖尿病合并抑郁数字健康管理平台</h1>
+            <p class="lead text-muted">一站式共病管理，守护您的身心健康</p>
+        </div>
+
+        <!-- 今日概览 -->
+        <h3 class="mb-3">📊 今日概览</h3>
+        <div class="row mb-5">
+            <div class="col-lg-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h5>血糖</h5>
+                    <p class="display-4 text-success">5.8</p>
+                    <p>mmol/L <span class="status-badge status-good">正常</span></p>
+                    <small>上次记录：今天 08:30</small>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h5>情绪</h5>
+                    <p class="display-4 text-warning">😐</p>
+                    <p><span class="status-badge status-warn">一般</span></p>
+                    <small>上次记录：今天 09:00</small>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h5>用药</h5>
+                    <p class="display-4 text-danger">💊</p>
+                    <p><span class="status-badge status-alert">1次未服</span></p>
+                    <small>今日应服：3次 | 已服：2次</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 服务亮点 -->
+        <h3 class="mb-3">✨ 平台核心服务</h3>
+        <div class="row mb-5">
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">🩸</div>
+                    <h5>血糖记录</h5>
+                    <p class="text-muted">手动或蓝牙上传血糖值，生成趋势图表，异常自动预警</p>
+                    <a href="血糖记录.html" class="btn btn-outline-success">前往记录</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">😊</div>
+                    <h5>情绪日记</h5>
+                    <p class="text-muted">记录每日心情与压力，支持文字、表情、语音多种方式</p>
+                    <a href="情绪日记.html" class="btn btn-outline-success">开始记录</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">⏰</div>
+                    <h5>用药提醒</h5>
+                    <p class="text-muted">设置药品与时间，到点推送提醒，跟踪服药依从性</p>
+                    <a href="用药提醒.html" class="btn btn-outline-success">设置提醒</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">📋</div>
+                    <h5>量表自测</h5>
+                    <p class="text-muted">PHQ-9、GAD-7、糖尿病痛苦量表等标准化评估工具</p>
+                    <a href="量表自测.html" class="btn btn-outline-success">开始测试</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">👥</div>
+                    <h5>社区支持</h5>
+                    <p class="text-muted">匿名交流、病友互助小组，专业管理员维护氛围</p>
+                    <a href="社区支持.html" class="btn btn-outline-success">进入社区</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center h-100">
+                    <div class="service-icon">📞</div>
+                    <h5>在线咨询</h5>
+                    <p class="text-muted">对接专业医师与心理咨询师，图文视频咨询预约</p>
+                    <a href="#" class="btn btn-outline-success">立即咨询</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card p-4">
+                    <h3 class="mb-3">⚡ 快捷入口</h3>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <a href="血糖记录.html" class="btn btn-block btn-light border">📊 记录血糖</a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <a href="情绪日记.html" class="btn btn-block btn-light border">📝 写情绪日记</a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <a href="用药提醒.html" class="btn btn-block btn-light border">💊 管理用药</a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <a href="量表自测.html" class="btn btn-block btn-light border">📋 量表自测</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer text-center text-light py-3">
+        <p>版权所有 © 糖尿病合并抑郁数字健康管理平台</p>
+        <p>关注我们: <a href="#" class="text-light">微博</a> | <a href="#" class="text-light">微信</a></p>
+    </footer>
+
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/popper.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.fade-in').css('opacity', 0).animate({opacity: 1}, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖尿病合并抑郁数字健康管理平台 - 量表自测</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f0faf5;
+        }
+        .navbar, .footer { background-color: #2d8a6e; }
+        .main-content {
+            background-color: #e8f5ee;
+            min-height: 800px;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .scale-card { cursor: pointer; transition: all 0.2s; }
+        .scale-card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        .scale-icon { font-size: 2.5rem; }
+        .result-box { border-radius: 12px; padding: 16px; }
+        .result-mild { background-color: #fff9c4; border-left: 4px solid #f57f17; }
+        .result-moderate { background-color: #ffecb3; border-left: 4px solid #e65100; }
+        .result-severe { background-color: #ffcdd2; border-left: 4px solid #c62828; }
+        .result-normal { background-color: #c8e6c9; border-left: 4px solid #2e7d32; }
+        .option-label { cursor: pointer; padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; transition: all 0.2s; }
+        .option-label:hover { background-color: #e8f5ee; }
+        input[type="radio"]:checked + .option-label { background-color: #2d8a6e; color: #fff; border-color: #2d8a6e; }
+        input[type="radio"] { display: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">糖尿病合并抑郁数字健康管理平台</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupported" aria-controls="navbarSupported" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupported">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="血糖记录.html">血糖记录</a></li>
+                <li class="nav-item"><a class="nav-link" href="情绪日记.html">情绪日记</a></li>
+                <li class="nav-item"><a class="nav-link" href="用药提醒.html">用药提醒</a></li>
+                <li class="nav-item active"><a class="nav-link" href="量表自测.html">量表自测</a></li>
+                <li class="nav-item"><a class="nav-link" href="社区支持.html">社区支持</a></li>
+                <li class="nav-item"><a class="nav-link" href="个人账户.html">个人账户</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content py-4 fade-in">
+        <h2>📋 量表自测</h2>
+        <p class="text-muted">使用标准化心理测评工具，自动评分并获取专业建议</p>
+
+        <!-- 量表选择 -->
+        <div class="row mb-4" id="scaleSelector">
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center scale-card" onclick="showScale('phq9')">
+                    <div class="scale-icon">😔</div>
+                    <h5>PHQ-9 抑郁筛查</h5>
+                    <p class="text-muted small">9项患者健康问卷，评估过去两周抑郁症状</p>
+                    <span class="badge badge-success">约3分钟</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center scale-card" onclick="showScale('gad7')">
+                    <div class="scale-icon">😰</div>
+                    <h5>GAD-7 焦虑筛查</h5>
+                    <p class="text-muted small">7项广泛性焦虑障碍量表，评估焦虑程度</p>
+                    <span class="badge badge-success">约2分钟</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card p-4 text-center scale-card" onclick="showScale('dds')">
+                    <div class="scale-icon">🍬</div>
+                    <h5>糖尿病痛苦量表</h5>
+                    <p class="text-muted small">评估糖尿病相关的情绪负担与困扰</p>
+                    <span class="badge badge-success">约4分钟</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题区 -->
+        <div id="questionArea" style="display:none;">
+            <div class="card p-4 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 id="scaleTitle" class="mb-0"></h5>
+                    <span id="progressText" class="badge badge-info"></span>
+                </div>
+                <div class="progress mb-3" style="height:6px">
+                    <div id="progressBar" class="progress-bar bg-success" style="width:0%"></div>
+                </div>
+                <div id="questions"></div>
+                <button class="btn btn-success btn-block mt-3" onclick="submitScale()">提交评估</button>
+                <button class="btn btn-outline-secondary btn-block mt-2" onclick="backToSelector()">返回选择其他量表</button>
+            </div>
+        </div>
+
+        <!-- 结果区 -->
+        <div id="resultArea" style="display:none;">
+            <div class="card p-4" id="resultCard"></div>
+            <button class="btn btn-outline-secondary btn-block mt-3" onclick="backToSelector()">返回继续测评</button>
+        </div>
+    </main>
+
+    <footer class="footer text-center text-light py-3">
+        <p>版权所有 © 糖尿病合并抑郁数字健康管理平台</p>
+        <p>关注我们: <a href="#" class="text-light">微博</a> | <a href="#" class="text-light">微信</a></p>
+    </footer>
+
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/popper.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.js"></script>
+    <script>
+        const scales = {
+            phq9: {
+                name: 'PHQ-9 抑郁筛查量表',
+                options: ['完全没有', '有几天', '一半以上天数', '几乎每天'],
+                values: [0, 1, 2, 3],
+                questions: [
+                    '做事时提不起劲或没有兴趣',
+                    '感到心情低落、沮丧或绝望',
+                    '入睡困难、易醒或睡得过多',
+                    '感觉疲倦或没有活力',
+                    '食欲不振或吃太多',
+                    '觉得自己很糟——或觉得自己很失败',
+                    '注意力不集中（如阅读报纸或看电视时）',
+                    '动作或说话速度缓慢到别人已经觉察，或正好相反——烦躁或坐立不安',
+                    '有不如死掉或用某种方式伤害自己的念头',
+                ],
+                interpret: function(score) {
+                    if (score <= 4) return { level: '无抑郁', cls: 'result-normal', advice: '您的评分在正常范围，请继续保持良好的生活习惯和心态。定期关注自己的情绪变化。' };
+                    if (score <= 9) return { level: '轻度抑郁', cls: 'result-mild', advice: '可能有轻度抑郁倾向。建议保持规律作息、适度运动，多与亲友沟通。如持续不适，可咨询心理医生。' };
+                    if (score <= 14) return { level: '中度抑郁', cls: 'result-moderate', advice: '可能存在中度抑郁。强烈建议您尽快咨询心理医生或精神科医生，接受专业评估和干预。' };
+                    if (score <= 19) return { level: '中重度抑郁', cls: 'result-severe', advice: '可能存在中重度抑郁。请务必尽快前往医院精神科就诊，接受专业的治疗和帮助。' };
+                    return { level: '重度抑郁', cls: 'result-severe', advice: '评分较高，提示可能存在重度抑郁。请您立即联系专业医疗机构或拨打心理援助热线，不要独自承受。' };
+                }
+            },
+            gad7: {
+                name: 'GAD-7 广泛性焦虑障碍量表',
+                options: ['完全没有', '有几天', '一半以上天数', '几乎每天'],
+                values: [0, 1, 2, 3],
+                questions: [
+                    '感到紧张、焦虑或烦躁',
+                    '无法停止或控制担忧',
+                    '过分担心各种事情',
+                    '很难放松下来',
+                    '坐立不安，以至于很难安静地坐着',
+                    '容易烦恼或被激怒',
+                    '感到害怕，好像要发生可怕的事情',
+                ],
+                interpret: function(score) {
+                    if (score <= 4) return { level: '无焦虑', cls: 'result-normal', advice: '您的评分在正常范围。保持当前的心理状态，注意劳逸结合。' };
+                    if (score <= 9) return { level: '轻度焦虑', cls: 'result-mild', advice: '可能存在轻度焦虑。建议尝试深呼吸、冥想等放松技巧，减少咖啡因摄入，保持规律运动。' };
+                    if (score <= 14) return { level: '中度焦虑', cls: 'result-moderate', advice: '可能存在中度焦虑。建议您咨询心理医生或精神科医生，学习系统的焦虑管理方法。' };
+                    return { level: '重度焦虑', cls: 'result-severe', advice: '评分较高，提示可能存在重度焦虑。请尽快前往医院精神科就诊，获得专业的诊断和治疗。' };
+                }
+            },
+            dds: {
+                name: '糖尿病痛苦量表 (DDS-17)',
+                options: ['没有困扰', '轻度困扰', '中度困扰', '有点严重的困扰', '严重的困扰', '非常严重的困扰'],
+                values: [1, 2, 3, 4, 5, 6],
+                subscales: [
+                    { name: '情绪负担', items: [0, 3, 6, 9, 13] },
+                    { name: '医生相关痛苦', items: [1, 4, 10, 14] },
+                    { name: '治疗方案相关痛苦', items: [5, 7, 2, 11, 15] },
+                    { name: '人际关系相关痛苦', items: [8, 12, 16] },
+                ],
+                questions: [
+                    '我觉得每天为应对糖尿病要消耗大量的精力和体力',
+                    '我觉得医生对糖尿病和糖尿病照护的了解不足',
+                    '我对自己的糖尿病日常管理能力没有信心',
+                    '一想到自己患有糖尿病，我就觉得生气、害怕和/或沮丧',
+                    '我觉得医生没有很清晰地指导我如何管理糖尿病',
+                    '我觉得我没有做到经常测量自己的血糖',
+                    '我觉得不管我怎么做，最终都会患有严重的长期并发症',
+                    '我觉得我的糖尿病治疗方案经常失败',
+                    '我觉得朋友或家人没有对我管理糖尿病的努力给予足够的支持',
+                    '我觉得糖尿病控制了我的生活',
+                    '我觉得医生对我所关心的问题没有足够的重视',
+                    '我觉得我没有严格执行一个好的饮食计划',
+                    '我觉得朋友或家人不能理解身患糖尿病有多么艰难',
+                    '我觉得糖尿病各方面的要求让我不堪重负',
+                    '我觉得没有一位可以定期为我看糖尿病的医生',
+                    '我觉得自己没有动力坚持对糖尿病的自我管理',
+                    '我觉得朋友或家人没有给予我想要的情感支持',
+                ],
+                interpret: function(score) {
+                    const avg = (score / this.questions.length).toFixed(2);
+                    const subDetails = this.subscales.map(s => {
+                        const subScore = s.items.reduce((sum, i) => sum + currentAnswers[i], 0);
+                        const subAvg = (subScore / s.items.length).toFixed(2);
+                        let level = subAvg < 2 ? '低' : (subAvg < 3 ? '中度' : '高');
+                        return `${s.name}：${subAvg}（${level}）`;
+                    }).join('<br>');
+
+                    if (avg < 2) return { level: '低痛苦', cls: 'result-normal', subDetails: subDetails, advice: '您的糖尿病相关痛苦程度较低，糖尿病管理状态良好。请继续保持积极心态和健康的生活方式。' };
+                    if (avg < 3) return { level: '中度痛苦', cls: 'result-mild', subDetails: subDetails, advice: '存在中等程度的糖尿病相关痛苦（项目均分≥2）。研究显示此程度与行为管理和生物学变量存在关联。建议您与医护人员沟通管理中的困难，参加病友互助小组。' };
+                    return { level: '高度痛苦', cls: 'result-severe', subDetails: subDetails, advice: '糖尿病相关痛苦程度较高（项目均分≥3）。强烈建议您与内分泌科医生和心理医生深入沟通，寻求专业的心理支持和糖尿病管理指导。' };
+                }
+            }
+        };
+
+        let currentScale = null;
+        let currentAnswers = [];
+
+        function showScale(name) {
+            currentScale = scales[name];
+            currentAnswers = [];
+            $('#scaleSelector').hide();
+            $('#resultArea').hide();
+            $('#questionArea').show();
+
+            $('#scaleTitle').text(currentScale.name);
+            let html = '';
+            currentScale.questions.forEach((q, i) => {
+                html += `<div class="mb-4"><p class="font-weight-bold mb-2">${i+1}. ${q}</p><div class="d-flex flex-wrap">`;
+                currentScale.options.forEach((opt, j) => {
+                    html += `<label class="mr-2 mb-2 option-label" onclick="selectOption(${i}, ${j})" id="opt_${i}_${j}">
+                        <input type="radio" name="q${i}" value="${j}"> ${opt}
+                    </label>`;
+                });
+                html += `</div></div>`;
+            });
+            $('#questions').html(html);
+            updateProgress();
+        }
+
+        function selectOption(qIdx, optIdx) {
+            currentAnswers[qIdx] = optIdx;
+            for (let j = 0; j < currentScale.options.length; j++) {
+                $(`#opt_${qIdx}_${j}`).removeClass('bg-success text-white');
+            }
+            $(`#opt_${qIdx}_${optIdx}`).addClass('bg-success text-white');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = currentScale.questions.length;
+            const answered = currentAnswers.filter(a => a !== undefined).length;
+            const pct = Math.round(answered / total * 100);
+            $('#progressBar').css('width', pct + '%');
+            $('#progressText').text(`${answered}/${total} 已答 (${pct}%)`);
+        }
+
+        function submitScale() {
+            const unanswered = currentScale.questions.filter((q, i) => currentAnswers[i] === undefined).length;
+            if (unanswered > 0) {
+                alert(`还有 ${unanswered} 道题未回答，请完成所有题目后再提交。`);
+                return;
+            }
+            const score = currentAnswers.reduce((sum, idx) => sum + currentScale.values[idx], 0);
+            const result = currentScale.interpret(score);
+            const maxScore = currentScale.values[currentScale.values.length - 1] * currentScale.questions.length;
+
+            let detailHtml = '';
+            currentScale.questions.forEach((q, i) => {
+                detailHtml += `<tr><td>${i+1}</td><td>${q}</td><td>${currentScale.options[currentAnswers[i]]}</td></tr>`;
+            });
+
+            const avg = (score / currentScale.questions.length).toFixed(2);
+            const showAvg = currentScale.name.includes('DDS');
+
+            const html = `
+                <h4 class="mb-3">📊 评估结果</h4>
+                <div class="result-box ${result.cls} mb-3">
+                    <h5>${currentScale.name}</h5>
+                    <p class="display-4">${score} <small class="text-muted" style="font-size:1rem;">/ ${maxScore}</small></p>
+                    ${showAvg ? `<p>项目均分：<strong>${avg}</strong></p>` : ''}
+                    <h5>评估结论：<span class="font-weight-bold">${result.level}</span></h5>
+                    ${result.subDetails ? `<div class="mt-2 p-2 bg-white rounded"><small>各维度评分：<br>${result.subDetails}</small></div>` : ''}
+                    <p class="mt-2">${result.advice}</p>
+                </div>
+                <div class="alert alert-info">
+                    ⚠️ 本评估结果仅供参考，不能替代专业医疗诊断。如有疑虑，请及时就医。
+                </div>
+                <details>
+                    <summary class="font-weight-bold">查看详细回答</summary>
+                    <table class="table table-sm mt-2">
+                        <thead><tr><th>#</th><th>题目</th><th>回答</th></tr></thead>
+                        <tbody>${detailHtml}</tbody>
+                    </table>
+                </details>
+            `;
+            $('#resultCard').html(html);
+            $('#questionArea').hide();
+            $('#resultArea').show();
+        }
+
+        function backToSelector() {
+            currentScale = null;
+            currentAnswers = [];
+            $('#questionArea').hide();
+            $('#resultArea').hide();
+            $('#scaleSelector').show();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖尿病合并抑郁数字健康管理平台 - 情绪日记</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f0faf5;
+        }
+        .navbar, .footer { background-color: #2d8a6e; }
+        .main-content {
+            background-color: #e8f5ee;
+            min-height: 800px;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .emoji-btn {
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .emoji-btn:hover, .emoji-btn.selected { background-color: #c8e6c9; transform: scale(1.15); }
+        .mood-entry { border-left: 4px solid #2d8a6e; }
+        .recording { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">糖尿病合并抑郁数字健康管理平台</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupported" aria-controls="navbarSupported" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupported">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="血糖记录.html">血糖记录</a></li>
+                <li class="nav-item active"><a class="nav-link" href="情绪日记.html">情绪日记</a></li>
+                <li class="nav-item"><a class="nav-link" href="用药提醒.html">用药提醒</a></li>
+                <li class="nav-item"><a class="nav-link" href="量表自测.html">量表自测</a></li>
+                <li class="nav-item"><a class="nav-link" href="社区支持.html">社区支持</a></li>
+                <li class="nav-item"><a class="nav-link" href="个人账户.html">个人账户</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content py-4 fade-in">
+        <h2>😊 情绪日记</h2>
+        <p class="text-muted">记录每日心情、睡眠与压力，关注您的心理状态变化</p>
+
+        <div class="row">
+            <!-- 录入区 -->
+            <div class="col-lg-5 mb-4">
+                <div class="card p-4">
+                    <h5 class="mb-3">📝 记录今日心情</h5>
+                    <form id="moodForm">
+                        <div class="form-group">
+                            <label>今天的心情怎么样？</label>
+                            <div class="text-center mb-2">
+                                <span class="emoji-btn" onclick="selectEmoji(this)">😢</span>
+                                <span class="emoji-btn" onclick="selectEmoji(this)">😞</span>
+                                <span class="emoji-btn" onclick="selectEmoji(this)">😐</span>
+                                <span class="emoji-btn" onclick="selectEmoji(this)">🙂</span>
+                                <span class="emoji-btn" onclick="selectEmoji(this)">😊</span>
+                                <span class="emoji-btn" onclick="selectEmoji(this)">😄</span>
+                            </div>
+                            <input type="hidden" id="selectedEmoji" value="🙂">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="sleepHours">睡眠时长（小时）</label>
+                                <input type="number" step="0.5" class="form-control" id="sleepHours" placeholder="如 7.5" value="7">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="stressLevel">压力等级</label>
+                                <select class="form-control" id="stressLevel">
+                                    <option value="1">😌 轻松</option>
+                                    <option value="2" selected>🙂 一般</option>
+                                    <option value="3">😐 略大</option>
+                                    <option value="4">😟 较大</option>
+                                    <option value="5">😫 极大</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moodText">今天想说什么？</label>
+                            <textarea class="form-control" id="moodText" rows="3" placeholder="记录今天的心情、经历或任何想说的话…"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🎤 语音输入</label>
+                            <div class="d-flex align-items-center">
+                                <button type="button" class="btn btn-outline-info mr-3" id="voiceBtn" onclick="toggleVoice()">
+                                    🎙️ 开始录音
+                                </button>
+                                <small class="text-muted" id="voiceStatus">点击按钮开始语音输入</small>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-success btn-block" onclick="saveMood()">💾 保存今日心情</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 历史记录 -->
+            <div class="col-lg-7 mb-4">
+                <div class="card p-4">
+                    <h5 class="mb-3">📖 心情历史</h5>
+                    <div class="text-center text-muted small mb-3">
+                        <span class="mr-3">😢 很差</span>
+                        <span class="mr-3">😞 不好</span>
+                        <span class="mr-3">😐 一般</span>
+                        <span class="mr-3">🙂 不错</span>
+                        <span class="mr-3">😊 很好</span>
+                        <span>😄 极好</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr><th>日期</th><th>心情</th><th>睡眠</th><th>压力</th><th>日记</th></tr>
+                            </thead>
+                            <tbody id="moodTable">
+                                <tr><td>2026-06-22</td><td>😞</td><td>6h</td><td>较大</td><td>今天血糖偏高，有点担心</td></tr>
+                                <tr><td>2026-06-21</td><td>🙂</td><td>7.5h</td><td>一般</td><td>去公园散步了，心情不错</td></tr>
+                                <tr><td>2026-06-20</td><td>😊</td><td>8h</td><td>轻松</td><td>和朋友聊了天，感觉很放松</td></tr>
+                                <tr><td>2026-06-19</td><td>😐</td><td>5h</td><td>略大</td><td>失眠，有点焦虑</td></tr>
+                                <tr><td>2026-06-18</td><td>😢</td><td>4h</td><td>极大</td><td>情绪很低落，不想动</td></tr>
+                                <tr><td>2026-06-17</td><td>😊</td><td>8h</td><td>轻松</td><td>血糖控制得很好，开心</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer text-center text-light py-3">
+        <p>版权所有 © 糖尿病合并抑郁数字健康管理平台</p>
+        <p>关注我们: <a href="#" class="text-light">微博</a> | <a href="#" class="text-light">微信</a></p>
+    </footer>
+
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/popper.min.js"></script>
+    <script src="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.js"></script>
+    <script>
+        let isRecording = false;
+        let recognition = null;
+
+        function selectEmoji(el) {
+            $('.emoji-btn').removeClass('selected');
+            $(el).addClass('selected');
+            $('#selectedEmoji').val($(el).text());
+        }
+
+        function toggleVoice() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('您的浏览器不支持语音识别，请使用 Chrome 浏览器。');
+                return;
+            }
+            if (isRecording) {
+                if (recognition) recognition.stop();
+                isRecording = false;
+                $('#voiceBtn').text('🎙️ 开始录音').removeClass('btn-danger').addClass('btn-outline-info');
+                $('#voiceStatus').text('录音已停止');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-CN';
+            recognition.interimResults = false;
+
+            recognition.onstart = function() {
+                isRecording = true;
+                $('#voiceBtn').text('🔴 停止录音').removeClass('btn-outline-info').addClass('btn-danger');
+                $('#voiceStatus').text('🎤 正在聆听…');
+            };
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                const currentText = $('#moodText').val();
+                $('#moodText').val(currentText + (currentText ? '\n' : '') + transcript);
+                $('#voiceStatus').text('✅ 已识别：' + transcript);
+            };
+
+            recognition.onerror = function() {
+                $('#voiceStatus').text('❌ 识别失败，请重试');
+                isRecording = false;
+                $('#voiceBtn').text('🎙️ 开始录音').removeClass('btn-danger').addClass('btn-outline-info');
+            };
+
+            recognition.onend = function() {
+                isRecording = false;
+                $('#voiceBtn').text('🎙️ 开始录音').removeClass('btn-danger').addClass('btn-outline-info');
+                if ($('#voiceStatus').text() === '🎤 正在聆听…') {
+                    $('#voiceStatus').text('未检测到语音，请重试');
+                }
+            };
+            recognition.start();
+        }
+
+        function saveMood() {
+            const emoji = $('#selectedEmoji').val();
+            const sleep = $('#sleepHours').val() || '—';
+            const stressMap = { '1': '轻松', '2': '一般', '3': '略大', '4': '较大', '5': '极大' };
+            const stress = stressMap[$('#stressLevel').val()];
+            const text = $('#moodText').val().trim() || '—';
+            const today = new Date().toISOString().slice(0, 10);
+
+            const row = `<tr><td>${today}</td><td>${emoji}</td><td>${sleep}h</td><td>${stress}</td><td>${text}</td></tr>`;
+            $('#moodTable').prepend(row);
+            $('#moodText').val('');
+            alert('今日心情已保存！');
+        }
+
+        $(document).ready(function() {
+            $('.emoji-btn').eq(3).addClass('selected');
+        });
+    </script>
+</body>
+</html>
